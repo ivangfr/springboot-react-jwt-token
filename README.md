@@ -66,9 +66,9 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 - In a terminal, make sure you are inside the `springboot-react-jwt-token` root folder;
 
-- Run the following command to start Docker Compose containers:
+- Run the following command to start Compose containers:
   ```bash
-  docker compose up -d
+  podman compose up -d
   ```
 
 ## Running order-app using Maven & Npm
@@ -286,7 +286,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 - **Postgres**
   ```bash
-  docker exec -it postgres psql -U postgres -d orderdb
+  podman exec -it postgres psql -U postgres -d orderdb
   \dt
   ```
 
@@ -298,9 +298,9 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 - To stop `order-api` and `order-ui`, go to the terminals where they are running and press `Ctrl+C`;
 
-- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and, inside the `springboot-react-jwt-token` root folder, run the command below:
+- To stop and remove Compose containers, network, and volumes, go to a terminal and, inside the `springboot-react-jwt-token` root folder, run the command below:
   ```bash
-  docker compose down -v
+  podman compose down -v
   ```
 
 ## How to upgrade order-ui dependencies to latest version

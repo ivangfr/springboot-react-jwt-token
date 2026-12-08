@@ -24,11 +24,10 @@ public class DatabaseInitializer implements CommandLineRunner {
       return;
     }
     getUsers()
-        .forEach(
-            user -> {
-              user.setPassword(passwordEncoder.encode(user.getPassword()));
-              userService.saveUser(user);
-            });
+        .forEach(user -> {
+          user.setPassword(passwordEncoder.encode(user.getPassword()));
+          userService.saveUser(user);
+        });
     log.info("Database initialized");
   }
 

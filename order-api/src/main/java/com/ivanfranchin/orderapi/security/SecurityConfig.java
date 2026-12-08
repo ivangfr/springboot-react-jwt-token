@@ -31,40 +31,37 @@ public class SecurityConfig {
 
   @Bean
   SecurityFilterChain securityFilterChain(HttpSecurity http) {
-    return http.authorizeHttpRequests(
-            authorizeHttpRequests ->
-                authorizeHttpRequests
-                    .requestMatchers(HttpMethod.POST, "/api/orders")
-                    .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
-                    .requestMatchers(HttpMethod.GET, "/api/users/me")
-                    .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
-                    .requestMatchers(HttpMethod.GET, "/api/orders")
-                    .hasAuthority(Role.ADMIN.name())
-                    .requestMatchers(HttpMethod.DELETE, "/api/orders/**")
-                    .hasAuthority(Role.ADMIN.name())
-                    .requestMatchers("/api/users", "/api/users/**")
-                    .hasAuthority(Role.ADMIN.name())
-                    .requestMatchers("/public/**", "/auth/**")
-                    .permitAll()
-                    .requestMatchers(
-                        "/",
-                        "/error",
-                        "/csrf",
-                        "/swagger-ui.html",
-                        "/swagger-ui/**",
-                        "/v3/api-docs",
-                        "/v3/api-docs/**")
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated())
+    return http.authorizeHttpRequests(authorizeHttpRequests ->
+            authorizeHttpRequests
+                .requestMatchers(HttpMethod.POST, "/api/orders")
+                .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
+                .requestMatchers(HttpMethod.GET, "/api/users/me")
+                .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
+                .requestMatchers(HttpMethod.GET, "/api/orders")
+                .hasAuthority(Role.ADMIN.name())
+                .requestMatchers(HttpMethod.DELETE, "/api/orders/**")
+                .hasAuthority(Role.ADMIN.name())
+                .requestMatchers("/api/users", "/api/users/**")
+                .hasAuthority(Role.ADMIN.name())
+                .requestMatchers("/public/**", "/auth/**")
+                .permitAll()
+                .requestMatchers(
+                    "/",
+                    "/error",
+                    "/csrf",
+                    "/swagger-ui.html",
+                    "/swagger-ui/**",
+                    "/v3/api-docs",
+                    "/v3/api-docs/**")
+                .permitAll()
+                .anyRequest()
+                .authenticated())
         .addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-        .exceptionHandling(
-            exceptionHandling ->
-                exceptionHandling.authenticationEntryPoint(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-        .sessionManagement(
-            sessionManagement ->
-                sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .exceptionHandling(exceptionHandling ->
+            exceptionHandling.authenticationEntryPoint(
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+        .sessionManagement(sessionManagement ->
+            sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .csrf(AbstractHttpConfigurer::disable)
         .cors(Customizer.withDefaults())
         .build();
