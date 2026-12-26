@@ -25,7 +25,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(TokenAuthenticationFilter.class)
-class TokenAuthenticationFilterTest {
+class TokenAuthenticationFilterTests {
 
   @MockitoBean private UserDetailsService userDetailsService;
 

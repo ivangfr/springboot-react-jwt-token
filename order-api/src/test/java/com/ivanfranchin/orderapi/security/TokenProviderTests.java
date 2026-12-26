@@ -12,9 +12,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.test.util.ReflectionTestUtils;
 
-class TokenProviderTest {
+class TokenProviderTests {
 
   // HS512 requires at least 512 bits (64 chars)
   private static final String SECRET =
@@ -24,9 +23,7 @@ class TokenProviderTest {
 
   @BeforeEach
   void setUp() {
-    tokenProvider = new TokenProvider();
-    ReflectionTestUtils.setField(tokenProvider, "jwtSecret", SECRET);
-    ReflectionTestUtils.setField(tokenProvider, "jwtExpirationMinutes", 10L);
+    tokenProvider = new TokenProvider(SECRET, 10L);
   }
 
   // -- generate --
@@ -71,10 +68,8 @@ class TokenProviderTest {
 
   @Test
   void validateTokenAndGetJws_returnsEmptyForTokenSignedWithWrongKey() {
-    TokenProvider other = new TokenProvider();
-    ReflectionTestUtils.setField(
-        other, "jwtSecret", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
-    ReflectionTestUtils.setField(other, "jwtExpirationMinutes", 10L);
+    TokenProvider other =
+        new TokenProvider("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", 10L);
 
     String tokenFromOtherKey = other.generate(mockAuthentication("alice", "USER"));
 
@@ -85,8 +80,8 @@ class TokenProviderTest {
 
   @Test
   void validateTokenAndGetJws_returnsEmptyForExpiredToken() {
-    ReflectionTestUtils.setField(tokenProvider, "jwtExpirationMinutes", 0L);
-    String expiredToken = tokenProvider.generate(mockAuthentication("alice", "USER"));
+    String expiredToken =
+        new TokenProvider(SECRET, 0L).generate(mockAuthentication("alice", "USER"));
 
     Optional<Jws<Claims>> result = tokenProvider.validateTokenAndGetJws(expiredToken);
 
