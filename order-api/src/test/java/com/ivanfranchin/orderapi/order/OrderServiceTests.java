@@ -17,7 +17,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(OrderService.class)
-class OrderServiceTest {
+class OrderServiceTests {
 
   @MockitoBean private OrderRepository orderRepository;
 
